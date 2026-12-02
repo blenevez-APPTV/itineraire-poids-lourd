@@ -123,6 +123,9 @@ tr.total td{font-weight:600;border-bottom:0;font-size:1.05rem}
   .wrap>*{margin-bottom:14px}
   .top,.cols,.side{display:block!important}
   .fold>summary::after{display:none}
+  /* on imprime seulement les parties cochées « Imprimer » */
+  .np,.pchk{display:none!important}
+  .tdet>summary{list-style:none}.tdet>summary::-webkit-details-marker{display:none}
   .cols>.panel{margin-bottom:14px}
   #printHead{display:block;font-size:11pt;margin:0}
   /* carte à la taille de la page (186 mm de large) et découpée proprement : elle ne doit pas déborder */
@@ -157,6 +160,10 @@ header h1{font-size:1.8rem}
 .fold[open]>summary::after{transform:rotate(90deg)}
 .fold>summary h2{margin:0;font-size:1.1rem}
 .fold[open]>summary{margin-bottom:12px}
+.pchk{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
+.pchk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.tdet .pchk{margin-left:14px}
+.fold>summary:has(.pchk)::after{margin-left:0}
 details.panel{padding:12px 20px}
 .set{border-top:1px solid var(--line);padding-top:10px}.set>summary{font-weight:600;color:var(--accent)}
 .setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
@@ -282,14 +289,14 @@ h3{font:700 1rem var(--display);margin:16px 0 6px;color:var(--accent)}
     </div>
   </div>
 
-  <details class="fold panel"><summary><h2>Arrêts et pauses conseillés</h2></summary>
+  <details class="fold panel"><summary><h2>Arrêts et pauses conseillés</h2><label class="pchk" title="Cocher pour imprimer cette partie"><input type="checkbox" data-k="stops" checked> Imprimer</label></summary>
     <p class="d" style="margin:0 0 10px">Aires de service et aires de repos (OpenStreetMap) situées sur la route, juste avant l'heure limite de chaque arrêt. Pour le repos de nuit (11 h) : ville étape avec hôtels. Sans aire connue, la pause est située par la ville la plus proche.</p>
     <ol class="stops" id="stops"><li><span class="t">—</span><div class="d">Calcul en cours…</div></li></ol>
   </details>
-  <details class="fold panel"><summary><h2>Planning de conduite</h2></summary><ul class="tl" id="tl"></ul></details>
-  <details class="fold panel"><summary><h2>Coût du trajet</h2></summary><table id="costs"></table><div id="tollDetail"></div></details>
-  <details class="fold panel"><summary><h2>Pays traversés et restrictions</h2></summary><div class="cc" id="cc"></div></details>
-  <details class="fold panel"><summary><h2>Règles appliquées et à savoir</h2></summary>
+  <details class="fold panel"><summary><h2>Planning de conduite</h2><label class="pchk" title="Cocher pour imprimer cette partie"><input type="checkbox" data-k="tl" checked> Imprimer</label></summary><ul class="tl" id="tl"></ul></details>
+  <details class="fold panel"><summary><h2>Coût du trajet</h2><label class="pchk" title="Cocher pour imprimer cette partie"><input type="checkbox" data-k="cost" checked> Imprimer</label></summary><table id="costs"></table><div id="tollDetail"></div></details>
+  <details class="fold panel"><summary><h2>Pays traversés et restrictions</h2><label class="pchk" title="Cocher pour imprimer cette partie"><input type="checkbox" data-k="cc" checked> Imprimer</label></summary><div class="cc" id="cc"></div></details>
+  <details class="fold panel"><summary><h2>Règles appliquées et à savoir</h2><label class="pchk" title="Cocher pour imprimer cette partie"><input type="checkbox" data-k="rules" checked> Imprimer</label></summary>
     <ul class="notes">
           <li><b>Pause :</b> 45 min après 4h30 de conduite (on peut la couper en 15 min puis 30 min).</li>
           <li><b>Conduite par jour :</b> 9h maximum, 10h deux fois par semaine.</li>
@@ -299,7 +306,7 @@ h3{font:700 1rem var(--display);margin:16px 0 6px;color:var(--accent)}
         </ul>
     <h3>À savoir</h3><ul class="notes" id="notes"></ul>
   </details>
-  <p class="pline" id="printBox"><button type="button" id="printBtn">Imprimer / enregistrer en PDF</button> <span class="d">Imprime l’itinéraire affiché (carte, arrêts, planning, coûts, pays) ou enregistre-le en PDF : dans la fenêtre d’impression, choisis « Enregistrer au format PDF ».</span></p>
+  <p class="pline" id="printBox"><button type="button" id="printBtn">Imprimer / enregistrer en PDF</button> <span class="d">Imprime la carte, les chiffres clés, les itinéraires et <b>les parties cochées « Imprimer »</b> (case en haut à droite de chaque partie). Pour un PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.</span></p>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -964,7 +971,7 @@ function render(ctx,areasOk){
 
   // Détail du péage route par route (barèmes / estimations)
   const det=Object.entries(byCC).filter(([c,o])=>o.roads&&o.eur>0.5);
-  $('tollDetail').innerHTML=det.length&&!(manual!==''||(RT&&!RT.error))?`<details class="tdet"><summary>Détail du péage route par route</summary>`+
+  $('tollDetail').innerHTML=det.length&&!(manual!==''||(RT&&!RT.error))?`<details class="tdet"><summary>Détail du péage route par route <label class="pchk" title="Cocher pour imprimer cette partie"><input type="checkbox" data-k="tdet" ${NP.tdet?'':'checked'}> Imprimer</label></summary>`+
     det.map(([c,o])=>`<div class="tdc"><b>${ccName(c)}</b> · ${Math.round(o.km)} km · <span class="money">${eur(o.eur)}</span></div><table>`+
       Object.entries(o.roads).sort((a,b)=>b[1].eur-a[1].eur||b[1].km-a[1].km).filter(([,v])=>v.km>=0.5)
         .map(([n,v])=>`<tr><td>${esc(n)}</td><td class="km">${v.km.toFixed(1).replace('.',',')} km</td><td>${v.eur>0.005?`<span class="paid">${v.eur.toFixed(2).replace('.',',')} €</span>`:'<span class="free">Gratuit</span>'}</td></tr>`).join('')+'</table>').join('')+'</details>':'';
@@ -1095,6 +1102,7 @@ async function run(ev){
 }
 try{ const k=localStorage.getItem('tctoken'); if(k) $('tctoken').value=k; }catch(_){}
 // Dernier trajet et lieux récents (15 max), gardés sur cet appareil uniquement
+let NP={}; try{ NP=JSON.parse(localStorage.getItem('noprint')||'{}')||{}; }catch(_){}
 function places(){ try{ return JSON.parse(localStorage.getItem('places')||'[]'); }catch(_){ return []; } }
 function favs(){ try{ return JSON.parse(localStorage.getItem('favs')||'[]'); }catch(_){ return []; } }
 function fillPlaces(){ const f=favs(); $('places').innerHTML=f.map(p=>`<option value="${esc(p)}" label="★ favori">`).join('')+places().filter(p=>!f.includes(p)).map(p=>`<option value="${esc(p)}">`).join(''); }
@@ -1170,11 +1178,19 @@ $('f').addEventListener('submit',run);
 $('gaz').addEventListener('input',()=>{ gazManual=true; $('gazInfo').textContent='Prix saisi par vous (rechargez la page pour revenir au prix du jour).'; });
 // Impression : la carte passe à la largeur de la page, se recadre sur le trajet, puis on attend le chargement des fonds de carte
 let lastBounds=null, printing=false;
+// Case « Imprimer » de chaque partie (choix gardé sur l'appareil) ; une partie cochée s'imprime même fermée
+document.addEventListener('click',e=>{const l=e.target.closest('.pchk'); if(!l||e.target.tagName==='INPUT') return;
+  e.preventDefault(); const c=l.querySelector('input'); c.checked=!c.checked; c.dispatchEvent(new Event('change',{bubbles:true}));});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k; if(!k) return; NP[k]=!e.target.checked;
+  try{ localStorage.setItem('noprint',JSON.stringify(NP)); }catch(_){} });
+document.querySelectorAll('.pchk input').forEach(c=>{c.checked=!NP[c.dataset.k];});
+const prepPrint=on=>document.querySelectorAll('.pchk input').forEach(c=>{const d=c.closest('details');
+  if(on){ d.dataset.was=d.open?1:''; if(c.checked) d.open=true; d.classList.toggle('np',!c.checked); }
+  else if('was' in d.dataset){ d.open=!!d.dataset.was; delete d.dataset.was; d.classList.remove('np'); } });
 const fitPrint=on=>{const m=$('map'); m.style.width=on?'186mm':''; m.style.height=on?'120mm':'';
   map.invalidateSize({animate:false}); if(lastBounds) map.fitBounds(lastBounds,{padding:[20,20],animate:false});};
-// Impression : tous les détails dépliés, puis remis comme avant
-window.addEventListener('beforeprint',()=>{ document.querySelectorAll('details.fold.panel,details.tdet').forEach(d=>{d.dataset.was=d.open?'1':''; d.open=true;}); if(!printing) fitPrint(true); });
-window.addEventListener('afterprint',()=>{ document.querySelectorAll('details.fold.panel,details.tdet').forEach(d=>{d.open=!!d.dataset.was;}); printing=false; fitPrint(false); });
+window.addEventListener('beforeprint',()=>{ prepPrint(true); if(!printing) fitPrint(true); });
+window.addEventListener('afterprint',()=>{ printing=false; fitPrint(false); prepPrint(false); });
 $('printBtn').addEventListener('click',()=>{ printing=true; fitPrint(true); setTimeout(()=>window.print(),1500); });
 // App installable : ouverture hors ligne (seulement en ligne, pas en ouvrant le fichier en local)
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
