@@ -1,7 +1,7 @@
 // Ouverture de l'app sans réseau : la page et la carte (Leaflet) sont gardées en cache.
 // Réseau d'abord pour la page : une nouvelle version en ligne est prise dès qu'il y a du réseau.
 // Les calculs (itinéraire, péages, aires) ne sont jamais mis en cache.
-const CACHE = 'itineraire-pl-v9';
+const CACHE = 'itineraire-pl-v10';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'logo-camion.jpg',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 
