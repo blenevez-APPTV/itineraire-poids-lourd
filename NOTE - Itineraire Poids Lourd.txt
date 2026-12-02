@@ -1,0 +1,121 @@
+ITINÉRAIRE POIDS LOURD — NOTE
+==============================
+
+LIEN À ENVOYER
+--------------
+(Application installable : sur le téléphone, ouvrir le lien puis « Ajouter à l'écran
+ d'accueil » / « Installer l'application ».)
+https://blenevez-apptv.github.io/itineraire-poids-lourd/
+(l'ancienne adresse Netlify a été supprimée le 2 déc. 2026)
+
+À copier-coller dans un e-mail, un SMS ou WhatsApp. La personne clique et l'app
+s'ouvre dans son navigateur (ordinateur ou téléphone), sans rien installer.
+
+
+CONTENU DE CE DOSSIER
+---------------------
+- itineraire-poids-lourd.html : l'app. Double-clic pour l'ouvrir dans le navigateur
+  (une connexion internet est nécessaire pour les calculs).
+  Peut aussi être envoyé tel quel en pièce jointe.
+- site-itineraire-pl\index.html : la même app, mise en ligne sur GitHub Pages.
+- Cette note.
+
+
+CE QUE FAIT L'APP
+-----------------
+- Itinéraire camion adapté au gabarit (semi 100 m³ : 4 m, 2,55 m, 16,5 m, 40 t,
+  charge à l'essieu, ADR) — tout est modifiable.
+- Temps de conduite et de repos (règlement CE 561/2006) :
+    * Pause : 45 min après 4h30 de conduite, d'un coup ou en 15 min + 30 min (au choix).
+    * Conduite par jour : 9h maximum, 10h deux fois par semaine.
+    * Repos par jour : 11h, réductible à 9h trois fois par semaine.
+    * Conduite par semaine : 56h maximum, 90h maximum sur deux semaines.
+    * Repos par semaine : 45h, réductible à 24h sous conditions.
+- Repos de nuit (11 h) : ville étape conseillée (dernière ville de plus de
+  15 000 habitants à moins de 10 km de la route avant la limite), avec liens
+  hôtels (Google Maps, Booking) et parking PL. Liste des villes intégrée à l'app
+  (GeoNames, CC-BY) : marche même si les serveurs de cartes sont en panne.
+- Pauses : aires de service / de repos (OpenStreetMap). Si les serveurs ne
+  répondent pas : liens « Chercher autour : aires · parking PL ».
+- Version imprimable : bouton « Imprimer / enregistrer en PDF » en bas du site.
+  Case « Imprimer » en haut à droite de chaque partie : décochée = pas imprimée.
+- Restrictions de circulation en Europe (week-end, fériés, nuit) :
+    * Nuit interdite chaque nuit : Autriche (22h-5h sauf camion « faible bruit »
+      plaque L), Tyrol A12 (aussi pour les camions L, dès 20h de novembre à avril),
+      Suisse et Liechtenstein (22h-5h, + dimanche et fériés toute la journée).
+    * Week-end / fériés : Allemagne, Autriche, Suisse, Italie, Pologne, Tchéquie,
+      Slovaquie, Hongrie, Slovénie.
+    * Italie : calendrier officiel 2026 complet (décret MIT n° 325), dont samedis
+      et vendredis d'été. Celui de 2027 est à ajouter dès sa publication.
+    * Luxembourg : transit vers la France le week-end et les fériés.
+    * Pas d'interdiction générale : Belgique, Pays-Bas, Portugal, Royaume-Uni
+      (sauf Londres), Danemark, pays baltes.
+    * France : désactivée par défaut (dérogation transport événementiel).
+- Deux itinéraires proposés (le plus rapide et une autre route), avec km, temps,
+  péages et gazole. Cliquer pour afficher l'un ou l'autre. Case « Éviter les
+  autoroutes à péage » : les 2 itinéraires les évitent alors.
+- Étapes : « + Ajouter une étape » (chargement, livraison…), avec l'heure
+  d'arrivée à chaque étape dans les arrêts et le planning.
+- Profils de véhicule : liste en haut de « Véhicule » (semi 40 t, porteur 19 t),
+  « Enregistrer » pour garder ses propres gabarits.
+- 📍 Ma position, ★ favoris (dépôt, clients), clic sur la carte pour choisir un
+  point, points GPS acceptés (ex. 48.89, 2.20). Dernier trajet et lieux récents
+  gardés sur l'appareil.
+- Deux modes de calcul :
+    * « Heure de départ » : donne l'heure d'arrivée.
+    * « Arrivée sur place » : donne l'heure de départ au plus tard.
+- Coût du trajet : gazole TTC au prix moyen officiel du jour des stations sur le
+  trajet en France (prix-carburants.gouv.fr ; la marque TOTAL n'est pas dans ces
+  données), péages HT, chauffeur = salaire/jour × 1,7 (ex. 155 € → 263,50 €),
+  hôtel (€/nuit TTC), repas = montant total tapé (21 € max par repas TTC, ex. 42 = 2 repas).
+
+
+PÉAGES
+------
+- Tout est en TTC.
+- France, calcul automatique : tarif classe 4 au km de chaque société d'autoroute
+  (APRR 0,372 · AREA 0,394 · Cofiroute 0,421 · Sanef/SAPN 0,327 · Escota 0,32 ·
+  ASF 0,311 €/km TTC), tirés des grilles officielles 2026 (data.gouv.fr, fichiers
+  VINCI Autoroutes, simulateur VINCI). La société est reconnue par le numéro
+  d'autoroute (A1, A6, A9…). Contrôle : Lille → Senlis 45 € (VINCI : 44,90 €).
+  À mettre à jour chaque 1er février (hausse annuelle des péages).
+- Autres pays vérifiés (déc. 2026) avec les tarifs officiels : DE, AT, CH, NL,
+  PL (+ routes nationales), BE (+ routes principales), CZ 5,96/3,65 CZK/km,
+  HU 215,49/151,55 HUF/km TTC, SI 0,271 €/km TTC, SK 0,494 €/km sans TVA.
+  Pas encore vérifiés : DK, BG, LT, IT, ES, PT, HR. Sections spéciales non comptées
+  (Brenner, Tauern, Arlberg, tunnels, ponts danois).
+- Sans clic : barèmes officiels 2026 (semi 40 t, 5 essieux, Euro 6, classe CO2 1)
+  pour Allemagne, Autriche, Belgique (par région), Pays-Bas, Pologne, Slovaquie,
+  Danemark, Bulgarie, Suisse et Liechtenstein. Vérifié sur Nanterre → Vilnius :
+  Allemagne 243 € (TollCalc 248 €), Belgique 48 € (46 €), Pays-Bas 12 € (12 €).
+- Restent estimés : France, Italie, Espagne, Portugal, Croatie (péage par tronçon),
+  Tchéquie, Hongrie, Slovénie, autoroutes privées polonaises (A1, A2, A4), tunnels
+  et ponts (Fréjus, Mont-Blanc, Brenner, Storebælt...).
+- Barèmes à mettre à jour chaque 1er janvier (Pays-Bas : tarif réduit jusqu'au 31/12/2026).
+- Vrai prix : bouton « Calculer le vrai prix des péages de l'itinéraire affiché »
+  (sous les itinéraires). Service TollCalc : 10 calculs gratuits par mois,
+  sans compte ni carte bancaire. Montant HT, détaillé par pays.
+  Un trajet de plus de 2 800 km compte pour 2 calculs.
+- Quand les 10 calculs sont épuisés : relever le montant sur les simulateurs
+  officiels (liens dans « Pays traversés ») et le taper dans
+  « Péages réels du trajet (€ HT) ».
+- Plus de calculs : abonnement TollCalc (payant) puis coller le jeton dans
+  « Jeton TollCalc ».
+
+
+METTRE À JOUR LE LIEN EN LIGNE
+------------------------------
+GitHub Pages (adresse principale) : sur https://github.com/blenevez-APPTV/itineraire-poids-lourd
+« Add file » > « Upload files », glisser les fichiers de site-itineraire-pl, puis
+« Commit changes ». En ligne environ 1 minute après.
+
+
+
+LIMITES À CONNAÎTRE
+-------------------
+- Données gratuites OpenStreetMap : vérifier la signalisation sur place.
+- La recherche des aires peut prendre 30 à 60 secondes.
+- Interdictions : règles générales uniquement (pas les fêtes régionales, les
+  interdictions locales ni les dérogations à l'étranger). Les règles du Tyrol
+  sont contestées devant la Cour de justice de l'UE : à vérifier avant le Brenner.
+- Heures calculées à l'heure locale de l'appareil.
