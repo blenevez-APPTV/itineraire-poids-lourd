@@ -129,7 +129,13 @@ tr.total td{font-weight:600;border-bottom:0;font-size:1.05rem}
   #map{width:186mm!important;height:120mm!important;position:relative!important;overflow:hidden!important;contain:paint;break-inside:avoid;margin:0 0 14px}
   .panel,.tile{border-color:#999}
   .tiles,.alts{break-inside:avoid}
-  .tl li,.stops li{break-inside:avoid}
+  /* rien n'est coupé entre deux pages : chaque ligne, bloc, tableau ou image reste entier, un titre reste avec ce qui suit */
+  .tl,.stops,.cc{display:block!important}
+  .tl li,.stops li{break-inside:avoid;page-break-inside:avoid}
+  header,.brand,img,.tile,.alt,.cc div,.entry,.entry li,.notes li,tr,.tdc,p,li,#map{break-inside:avoid;page-break-inside:avoid}
+  h2,h3,summary,.tdc{break-after:avoid;page-break-after:avoid}
+  p{orphans:3;widows:3}
+  img{max-width:100%}
   a{color:#000}
   .tiles{grid-template-columns:repeat(4,1fr)!important}
 }
@@ -153,7 +159,7 @@ header h1{font-size:1.8rem}
 .fold[open]>summary{margin-bottom:12px}
 details.panel{padding:12px 20px}
 .set{border-top:1px solid var(--line);padding-top:10px}.set>summary{font-weight:600;color:var(--accent)}
-.setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 @media (max-width:760px){.setgrid{grid-template-columns:minmax(0,1fr)}}
 .side{display:grid;gap:14px;align-content:start;min-width:0}
 .side .tiles{grid-template-columns:1fr 1fr}.side .tile{padding:14px}.side .tile .v{font-size:1.5rem}
@@ -1167,8 +1173,8 @@ let lastBounds=null, printing=false;
 const fitPrint=on=>{const m=$('map'); m.style.width=on?'186mm':''; m.style.height=on?'120mm':'';
   map.invalidateSize({animate:false}); if(lastBounds) map.fitBounds(lastBounds,{padding:[20,20],animate:false});};
 // Impression : tous les détails dépliés, puis remis comme avant
-window.addEventListener('beforeprint',()=>{ document.querySelectorAll('details.fold.panel').forEach(d=>{d.dataset.was=d.open?'1':''; d.open=true;}); if(!printing) fitPrint(true); });
-window.addEventListener('afterprint',()=>{ document.querySelectorAll('details.fold.panel').forEach(d=>{d.open=!!d.dataset.was;}); printing=false; fitPrint(false); });
+window.addEventListener('beforeprint',()=>{ document.querySelectorAll('details.fold.panel,details.tdet').forEach(d=>{d.dataset.was=d.open?'1':''; d.open=true;}); if(!printing) fitPrint(true); });
+window.addEventListener('afterprint',()=>{ document.querySelectorAll('details.fold.panel,details.tdet').forEach(d=>{d.open=!!d.dataset.was;}); printing=false; fitPrint(false); });
 $('printBtn').addEventListener('click',()=>{ printing=true; fitPrint(true); setTimeout(()=>window.print(),1500); });
 // App installable : ouverture hors ligne (seulement en ligne, pas en ouvrant le fichier en local)
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
