@@ -955,8 +955,8 @@ function render(ctx,areasOk){
     if(RT&&RT.error) tollRows.push(`<tr class="sub"><td class="warn" colspan="2">${esc(RT.error)}</td></tr>`);
     else if(RT===null) tollRows.push('<tr class="sub"><td colspan="2">Calcul des péages réels en cours…</td></tr>');
   }
-  const CHARGES=1.7, REPAS_JOUR=2; // coût chauffeur = salaire × 1,7 ; 2 repas par jour de mission
-  const c={fuel:R.km*num('conso')/100*num('gaz'), drv:days*num('cond')*CHARGES, night:nights*num('nuit'), other:days*REPAS_JOUR*num('repas')};
+  const CHARGES=1.7; // coût chauffeur = salaire × 1,7 ; repas = montant total saisi pour le trajet
+  const c={fuel:R.km*num('conso')/100*num('gaz'), drv:days*num('cond')*CHARGES, night:nights*num('nuit'), other:num('repas')};
   const vig=Object.entries(byCC).filter(([k])=>VIGN[k]).map(([k,o])=>({k,days:Math.max(1,Math.ceil(o.km/700)),...VIGN[k]}));
   c.vig=vig.reduce((s,v)=>s+v.days*v.eur,0);
   const sum=c.fuel+tollTotal+c.vig+c.drv+c.night+c.other;
@@ -981,7 +981,7 @@ function render(ctx,areasOk){
     ${vig.length?`<tr><td>Vignettes camion</td><td>${eur(c.vig)}</td></tr>`+vig.map(v=>`<tr class="sub"><td>${ccName(v.k)} · ${v.days} jour${v.days>1?'s':''} × ${eur(v.eur)}${v.ok?'':' (prix estimé, à confirmer)'}</td><td>${eur(v.days*v.eur)}</td></tr>`).join(''):''}
     <tr><td>Chauffeur (${days} jour${days>1?'s':''} × ${eur(num('cond'))} × 1,7 charges)</td><td>${c.drv.toLocaleString('fr-FR',{style:'currency',currency:'EUR'})}</td></tr>
     <tr><td>Hôtel (${nights} nuit${nights>1?'s':''} × ${eur(num('nuit'))})</td><td>${eur(c.night)}</td></tr>
-    <tr><td>Repas (${days} jour${days>1?'s':''} × 2 repas × ${eur(num('repas'))})</td><td>${eur(c.other)}</td></tr>
+    <tr><td>Repas (montant saisi, 21 € max par repas TTC)</td><td>${eur(c.other)}</td></tr>
     <tr class="total"><td>Total</td><td>${eur(sum)}</td></tr>
     <tr class="sub"><td colspan="2">Tout est TTC (chauffeur : salaire × 1,7). Péages : TVA comprise dans les pays qui en appliquent (pas de TVA sur les taxes PL d’Allemagne, Suisse, Pays-Bas, Danemark, Flandre et Bruxelles).</td></tr>`;
 
